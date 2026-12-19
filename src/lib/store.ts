@@ -387,13 +387,14 @@ export function sync(): Promise<void> {
   running = (async () => {
     emit({ syncing: true })
     try {
+      let ok = true
       do {
         again = false
-        const flushedAll = await flush()
-        if (!flushedAll) break
+        ok = await flush()
+        if (!ok) break
         await pull()
       } while (again)
-      emit({ online: true, lastSyncOk: new Date().toISOString(), error: null })
+      if (ok) emit({ online: true, lastSyncOk: new Date().toISOString(), error: null })
     } catch (e) {
       if (isNetworkError(e)) emit({ online: false })
       else emit({ error: friendly(e) })
