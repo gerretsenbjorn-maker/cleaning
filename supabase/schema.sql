@@ -597,7 +597,7 @@ grant select on public.households, public.devices, public.tasks, public.completi
 grant select (id, household_id, name, has_pin, last_activity_viewed_at, sort, created_at)
   on public.profiles to authenticated;
 
-revoke execute on all functions in schema public from public, anon;
+revoke execute on all functions in schema public from public, anon, authenticated;
 grant execute on function
   public.my_household_id(), public.my_profile_id(),
   public.create_household(text, text, text, text), public.join_household(text),
